@@ -1,0 +1,402 @@
+######################
+#
+#   SETTINGS
+#
+######################
+
+# MineageBasics by DebuffPvP
+# Set any messages in this configuration to "" to display nothing.
+
+# Version of the config file.
+config-version: 5
+
+# Duration in seconds for scheduled database cleanups, clears all outdated data to free up RAM and disk space.
+database-clean: 300
+
+# Duration in seconds for scheduled database saves, in case of crashes. Set to -1 to disable.
+database-save: 300
+
+#Supported Factions Versions
+# MassiveCore Factions v2.13.7
+# Factions UUID v1.6
+# Factions UUID v1.8
+# MineageFactions v1.0.0
+# Use auto to detect the installed plugin, mineage to select the MineageFactions hook, or none to disable integration.
+factions-version: "auto"
+
+# Should MineageBasics add missing settings when an older config version is loaded?
+# Upgrading backs up config.yml and preserves existing settings and cooldown data.
+update-config: true
+
+######################
+#
+#   ANTI GLITCH
+#
+######################
+
+# Prevents all types of Phasing or V-Clipping through full blocks.
+antiglitch-phase: true
+
+# Prevents the faction map exploit. This exploit occurs by spoofing lots of movement packets, loading all the chunks in
+# the world at one time.
+antiglitch-faction-map: true
+
+# Prevents clipping through walls after dismounting from a "vehicle".
+antiglitch-dismount-clipping: true
+
+# Prevents all teleportation, movement and building above the nether roof.
+antiglitch-nether-roof: true
+
+# This message is displayed to the user when they attempt to go above the nether.
+antiglitch-nether-roof-message: "&c&l[!] &cYou are not allowed to glitch above the nether"
+
+# Prevents dispensers dispensing bonemeal. This is an intended vanilla feature, but can be very over powered.
+antiglitch-bonemeal-dispensers: false
+
+# Prevents falling blocks from being placed across or outside the vanilla world border.
+Border-Falling-Entities: false
+
+# Prevents glitching with ores in mcMMO. https://www.youtube.com/watch?v=fqUXNT_YW7g
+antiglitch-mcmmo-mining: true
+
+# All materials listed here will not be moved by pistons to prevent the mcMMO mining exploit. Slime blocks may also be
+# added to this list to combat a very overpowered way of raiding a base: https://www.youtube.com/watch?v=SaGPyMDLtLY
+antiglitch-mcmmo-mining-blocks:
+  - COAL_ORE
+  - REDSTONE_ORE
+  - GLOWING_REDSTONE_ORE
+  - IRON_ORE
+  - LAPIS_ORE
+  - GOLD_ORE
+  - DIAMOND_ORE
+  - EMERALD_ORE
+  - QUARTZ_ORE
+  - ENDER_STONE
+  - GLOWSTONE
+  - NETHERRACK
+  - PACKED_ICE
+  - SLIME_BLOCK
+
+# Prevents players duplicating items by destroying inventory holders. https://www.youtube.com/watch?v=WMio2fyxKnY
+antiglitch-inventory-dupe: true
+
+# Prevents duplication glitch with crops. https://www.youtube.com/watch?v=-I6CY9PXJW0
+antiglitch-crop-dupe: true
+
+# This message is displayed if the user attempts to place a denied block near crops.
+antiglitch-crop-dupe-message: "&c&l[!] &cYou are not allowed to place that block near to that crop"
+
+# All materials listed here are materials considered to be crops.
+antiglitch-crop-dupe-crop-blocks:
+  - BROWN_MUSHROOM
+  - CACTUS
+  - RED_MUSHROOM
+  - SUGAR_CANE_BLOCK
+  - WATER_LILY
+
+# All materials listed here will not be allowed to be placed near crop blocks.
+antiglitch-crop-dupe-deny-blocks:
+  - CHEST
+  - DIODE
+  - IRON_DOOR
+  - REDSTONE_COMPARATOR
+  - TRAPPED_CHEST
+  - WOOD_DOOR
+
+# Prevents users with modified clients from creating massive books. Can cause issues with server I/O and general lag if
+# left unchecked.
+antiglitch-book-limit: 50
+
+# This message is displayed if a user attempts to create a book which exceeds the limit.
+antiglitch-book-limit-message: "&c&l[!] &cBooks are limited to {limit} pages"
+
+# Prevents players being able to throw an enderpearl if they are halfway inside a solid block.
+antiglitch-enderpearls-disable-within-block: true
+
+# This message is displayed if the user attempts to enderpearl whilst within a block.
+antiglitch-enderpearls-disable-within-block-message: "&c&l[!] &cYou are not allowed to block glitch"
+
+# Prevents players being able to exploit Minecrafts' default faulty enderpearl teleportation calculation.
+antiglitch-enderpearls-correct-teleport: true
+
+# Adds a cooldown for throwing enderpearls once thrown an enderpearl.
+antiglitch-enderpearls-cooldown: 15
+
+# This message is displayed if the user attempts to enderpearl while on a cooldown.
+antiglitch-enderpearls-cooldown-message: "&c&l[!] &cWait {time} before you can use that again"
+
+# This message is displayed if the user attempts to enderpearl while another enderpearl is already being thrown.
+antiglitch-enderpearls-multiple-message: "&c&l[!] &cYou must wait for your pearl to land"
+
+# Adds a cooldown for throwing enderpearls once opening a door.
+antiglitch-enderpearls-door-cooldown: 2
+
+# All the factions and faction relations players can enderpearl into.
+# Supports: Leader, Officer, Member, Recruit, Ally, Truce, Neutral and Enemy.
+antiglitch-enderpearls-factions: []
+  #- "Rel:Leader"
+  #- "Rel:Officer"
+  #- "Rel:Member"
+  #- "Rel:Recruit"
+#- "Wilderness"
+#- "SafeZone"
+#- "WarZone"
+# . . . You get the idea.
+
+# Change how the list of factions will work.
+# WHITELIST will allow the command when executed within the specified regions and deny everywhere else.
+# BLACKLIST will deny the command when exectued within the specified regions and allow everywhere else.
+#
+# Not settings this variable will default to BLACKLIST.
+#
+# Supports: WHITELIST and BLACKLIST.
+antiglitch-enderpearls-factions-mode: BLACKLIST
+
+# This message is displayed if the user attempts to enderpearl into protected territory.
+antiglitch-enderpearls-factions-message: "&3Factions &cdoes not allow you to use enderpearls in this territory"
+
+######################
+#
+#   ANTI STEAL
+#
+######################
+
+# Should the "Anti Looter" module be enabled?
+antilooter-enabled: false
+
+# Duration in seconds to protect the loot for.
+antilooter-duration: 15
+
+# This message is displayed to the attacker once they have killed someone.
+antilooter-dropped-message: "&8[&3Mineage&6Loot&8] &cThe dropped items have been protected for {time}"
+
+# This message is displayed to the user attempting to pick up protected loot.
+antilooter-protected-message: "&8[&3Mineage&6Loot&8] &cYou must wait {time} before you can pickup these items"
+
+######################
+#
+#   COMMANDS
+#
+######################
+
+# Should the "Commands" module be enabled?
+commands-enabled: true
+
+# This message is displayed when the player has successfully paid for a command.
+commands-paid-message: "&c&l[!] &6${amount} has been taken from your account"
+
+# This message is displayed when the player can not afford a command.
+commands-cannot-afford-message: "&c&l[!] &cYou do not have sufficient funds"
+
+# This message is displayed when the player is on a command cooldown.
+commands-cooldown-message: "&c&l[!] &cWait {time} before you use that command again"
+
+# This message is displayed when the player has started a command warmup.
+commands-warmup-start-message: "&c&l[!] &6Teleporting..."
+
+# This message is displayed when the player repeats a warming up command.
+commands-warmup-duplicate-message: "&c&l[!] &cYou are already teleporting to the wilderness"
+
+# This message is displayed when the player moves or is hit under a warmup.
+commands-warmup-failed-message: "&c&l[!] &cPending teleportation request cancelled"
+
+# This message is displayed when the player executes a command in a disallowed territory.
+commands-faction-message: "&3Factions &cdoes not allow you to use /wild in this territory"
+
+# All modified command should be listed here. Please take some time to learn RegEx before using.
+commands-modifiers:
+
+  #  # This is the command modifier name, it can be changed to whatever you want. Feel free to add as many command
+  #  # modifiers as you please. Just be sure that the command modifier names are all different from one another.
+  #  tutorial:
+  #    # RegEx is used in order to check if this is the correct command modifier to use.
+  #    regex: "/(|essentials:)(|e)home(| .*)"
+  #
+  #    # Priority of the command modifiers listed under this key.
+  #    # Supports: LOWEST, LOW, NORMAL, HIGH, HIGHEST and MONITOR.
+  #    priority: NORMAL
+  #
+  #    # Alias can be used to change the command into something completely different. This can support for changing where
+  #    # the arguments will show up in the newly executed command.
+  #    #
+  #    # Example:
+  #    # A player executes the command "/ehome base".
+  #    # %0 = "ehome"
+  #    # %1 = "base"
+  #    # %0+ = "ehome base"
+  #    # %1+ = "base"
+  #    #
+  #    # This here would change the command "/ehome base" to "/home base".
+  #    alias: "/home %1+"
+  #
+  #    # Duration in seconds to prevent the user from typing this command again.
+  #    cooldown: 5
+  #
+  #    # Duration in seconds to wait before the command warmups up.
+  #    warmup: 2
+  #
+  #    # Cancels the warmup if the player takes damage.
+  #    warmup-cancel-on-damage: true
+  #
+  #    # Cancels the warmup if the player moves.
+  #    warmup-cancel-on-move: true
+  #
+  #    # Price of the command.
+  #    price: 10.0
+  #
+  #    # Perm required to execute the command.
+  #    permission: "an.awesome.permission"
+  #
+  #    # This message is displayed if the player does not have permission.
+  #    permission-message: "&cYou do not have permission! Tell the server administrator to configure MineageBasics."
+  #
+  #    # This message is displayed once the command has been successfully sent.
+  #    message: "&6Teleporting . . ."
+  #
+  #    # Faction names and relations to determine whether or not the player is allowed to execute the command in this
+  #    # specific region.
+  #    #
+  #    # Supports: Leader, Officer, Member, Recruit, Ally, Truce, Neutral and Enemy.
+  #    factions:
+  #      - "Rel:Truce"
+  #      - "Rel:Ally"
+  #      - "Rel:Recruit"
+  #      - "Rel:Member"
+  #      - "Rel:Officer"
+  #      - "Rel:Leader"
+  #      - "SafeZone"
+  #      - "WarZone"
+  #      - "Wilderness"
+  #
+  #    # Change how the list of factions will work.
+  #    # WHITELIST will allow the command when executed within the specified regions and deny everywhere else.
+  #    # BLACKLIST will deny the command when exectued within the specified regions and allow everywhere else.
+  #    #
+  #    # Not settings this variable will default to BLACKLIST.
+  #    #
+  #    # Supports: WHITELIST and BLACKLIST.
+  #    factions-mode: WHITELIST
+  #
+  #    # Groups enables permission based command editing. Every group inherits all modifiers from the section above and
+  #    # all groups which have a lower weight. Any variables in the first section can be overridden by these groups,
+  #    # barring "regex", "priority" and "groups". MineageBasics will attempt to hook into your permissions plugin and check
+  #    # the rank name the user is in. If a player is in the rank "member", the member group will be used.
+  #    groups:
+  #      member:
+  #        weight: 10
+  #        price: 5.0
+  #        cooldown: 0
+  #
+  #      # Due to group "member" having a lower weight, group "donor" inherits the cooldown of 0 seconds.
+  #      donor:
+  #        weight: 20
+  #        price: 2.50
+
+  safepromote:
+    regex: "/(|mineagebasics:)mineage(b|(|action)basics) s(|p|afepromote)(| .*)"
+    alias: "/mineagebasics safepromote %2+"
+
+  safepromote-short:
+    regex: "/(safepromote|sp)(| .*)"
+    alias: "/mineagebasics safepromote %1+"
+
+  wilderness:
+    regex: "/(?!w($| ))(|mineagebasics:)(|mineage(b|(|action)basics) )(w|rtp)(|ild(|erness))(| .*)"
+    alias: "/mineagebasics wilderness"
+    cooldown: 300
+    warmup: 5
+    warmup-cancel-on-damage: true
+    warmup-cancel-on-move: true
+
+  remove-colons:
+    regex: "/\\w+:.*"
+    permission: "mineagebasics.commands.remove-colons"
+    permission-message: "&c&l[!] &cThat command does not exist"
+
+######################
+#
+#   SAFE PROMOTE
+#
+######################
+
+# * Safe Promote requires Vault to be enabled.
+# * Safe Promote works by checking if the player has the "previous group" before attempting to promote.
+# * To use, execute: "/mineagebasics safepromote <name> <old_group> <new_group>"
+
+# Should the "Safe Promote" module be enabled?
+safepromote-enabled: false
+
+# Should the plugin attempt to auto-complete the username?
+safepromote-autocomplete: false
+
+# Commands to be sent when the player fails the group check.
+safepromote-failed-commands:
+  - "mail send {name} You were not a member of {old_group} so {new_group} was not added"
+  - "mail send YOUR_NAME_HERE {name} failed {old_group} to {new_group} rank check"
+
+# Commands to be sent when the player passes the group check.
+safepromote-success-commands:
+  - "manuadd {name} {new_group}"
+  - "mail send {name} Thank you for supporting the server"
+
+######################
+#
+#   WILDERNESS TP
+#
+######################
+
+# * Wilderness is designed to teleport players into a random location in the world, away from faction territory.
+# * To use, execute: "/mineagebasics wilderness"
+
+# Should the "Wilderness" module be enabled?
+wilderness-enabled: true
+
+# Amount of attempts to find a safe location before giving up.
+wilderness-attempts: 800
+
+# Distance in chunks required to be away from any factions territory. Set to -1 to disable.
+wilderness-factions-radius: 5
+
+# Legacy option retained for compatible configs. Faction and chunk lookups are budgeted across server ticks.
+wilderness-factions-asynchronous-search: true
+
+# Sets the default world to be teleported to if not in a valid world. Set to "none" to not change worlds.
+wilderness-default-world: world
+
+# This message is displayed when the user first sends the command.
+wilderness-search-message: "&c&l[!] &6Teleportation will commence in &c5 seconds&6. Don't move."
+
+# This message is displayed when the user has successfully teleported.
+wilderness-success-message: "&c&l[!] &6Teleportation commencing..."
+
+# This message is displayed when the plugin fails to find a safe location.
+wilderness-attempts-message: "&c&l[!] &cWe failed to find a safe location"
+
+# This message is displayed when the user is not in an enabled world and default is set to "none".
+wilderness-world-message: "&c&l[!] &cThis world does not support wilderness teleport"
+
+# Materials wilderness is not allowed to teleport the player to.
+# A full list of materials can be found here: http://goo.gl/JIs4zo
+wilderness-denied-blocks:
+  - STATIONARY_LAVA
+  - STATIONARY_WATER
+  - WATER
+  - LAVA
+  - CACTUS
+
+# Worlds that you wish to have wilderness enabled must be listed here.
+wilderness-worlds:
+  world:
+    # The maps center X co-ordinate.
+    center-x: 0
+
+    # The maps center Z co-ordinate.
+    center-z: 0
+
+    # Total sampling width in blocks around the center. Candidates must also be inside the world border.
+    range: 2500
+
+  example_world:
+    center-x: 0
+    center-z: 0
+    range: 1000

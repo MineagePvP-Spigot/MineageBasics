@@ -1,0 +1,21 @@
+Prefix: "&8[&3Mineage&6Basics&8]"
+
+version:
+  message: "&3Mineage&6Basics &f{version}"
+
+reload:
+  success: "&fConfig Reloaded"
+  failed: "&cMineageBasics reload failed and the current settings are still active: {reason}"
+  reason-unavailable: "&cCheck the console"
+
+safe-promote:
+  usage: "&cUSAGE: /mineagebasics safepromote <user> <old-rank> <new-rank>"
+  invalid-player: "&c&l[!] &cplayer not found"
+  ambiguous-player: "&cMore than one online player matches {name} so enter the exact name"
+  vault-unavailable: "&cYou must have vault installed"
+  group-verification-failed: "&cSafe promote could not verify the player's group"
+  group-mismatch: "&cThe player's group did not match {old-group}"
+  no-commands: "&cSafe Promote has no {action} commands configured"
+  dispatch-failed: "&cSafe promote could not dispatch {action} action {number} and remaining actions skipped"
+  dispatched-single: "&aDispatched {count} safe promote {action} command"
+  dispatched-multiple: "&aDispatched {count} safe promote {action} commands"

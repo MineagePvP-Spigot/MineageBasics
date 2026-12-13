@@ -1,0 +1,22 @@
+# Eclipse
+.classpath
+.project
+.settings/
+*.class
+
+# Intellij
+.idea/
+*.iml
+*.iws
+out/production/
+
+# Mac
+.DS_Store
+
+# Maven
+log/
+*/target/*
+/FBasics.zip
+
+# Compile-only Factions and MassiveCore artifacts
+/libs/*.jar
