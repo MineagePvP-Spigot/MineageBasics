@@ -80,6 +80,29 @@ MineageBasics creates `plugins/MineageBasics/lang.yml` for version, reload, and 
 
 The mcMMO piston protection applies globally because piston events have no associated player.
 
+## Placeholders
+
+| MVdWPlaceholderAPI placeholder | Description |
+| --- | --- |
+| `{fbasics_enderpearl_cooldown}` | Remaining ender pearl cooldown in seconds with one decimal place, such as `4.2`. Displays `Inactive` when no cooldown or player data is active. |
+
+| Config placeholder | Where to use it | Description |
+| --- | --- | --- |
+| `{limit}` | `antiglitch-book-limit-message` | Maximum number of book pages. |
+| `{time}` | Cooldown, warmup, and loot protection messages | The relevant wait or protection duration. |
+| `{command}` | Command cooldown, warmup, and faction restriction messages | The command affected by the restriction or delay. |
+| `{amount}` | `commands-paid-message` | The amount charged. In the bundled `${amount}` text, the dollar sign is literal. |
+| `{x}`, `{y}`, `{z}`, `{world}` | `wilderness-success-message` | The destination's block coordinates and world. |
+| `{attempts}` | `wilderness-attempts-message` | The configured teleport attempt limit. |
+| `{name}`, `{old_group}`, `{new_group}` | Safe Promote command lists | The matched player name, expected old group, and requested new group. |
+
+| Language placeholder | Where to use it | Description |
+| --- | --- | --- |
+| `{version}` | `version.message` | The installed plugin version. |
+| `{reason}` | `reload.failed` | The configuration error reported by the failed reload. |
+| `{name}`, `{old-group}` | Safe Promote feedback | The entered player name or the expected previous group. |
+| `{action}`, `{number}`, `{count}` | Safe Promote command feedback | The promotion or fallback action, the one-based position of a failed command, and the number of commands dispatched. |
+
 ## License
 
 MineageBasics is distributed under [GPL version 2](LICENSE). See [NOTICE.md](NOTICE.md) for upstream credit and bundled dependency source.
