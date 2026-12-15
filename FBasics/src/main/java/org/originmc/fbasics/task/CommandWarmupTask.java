@@ -1,7 +1,8 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.task;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -12,9 +13,12 @@ import org.originmc.fbasics.util.DurationUtils;
 import org.originmc.fbasics.util.MessageUtils;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
-@ToString(exclude = "modifier")
+@ToString(exclude = {"modifier", "participants"})
+@EqualsAndHashCode(exclude = {"modifier", "participants"})
 public final class CommandWarmupTask implements Runnable {
 
     private final int taskId;
@@ -30,6 +34,9 @@ public final class CommandWarmupTask implements Runnable {
     private boolean running = true;
 
     private final Runnable dispatch;
+    private final List<CommandModifier> participants = new ArrayList<>();
+    private boolean cancelOnMove;
+    private boolean cancelOnDamage;
 
     public CommandWarmupTask(FBasics plugin, Player player, CommandModifierGroupSettings settings,
                              CommandModifier modifier, Runnable dispatch) {
@@ -38,11 +45,22 @@ public final class CommandWarmupTask implements Runnable {
         this.settings = settings;
         this.modifier = modifier;
         this.dispatch = dispatch;
+        this.cancelOnMove = settings.isWarmupCancelOnMove();
+        this.cancelOnDamage = settings.isWarmupCancelOnDamage();
         this.taskId = Bukkit.getScheduler().runTaskTimer(plugin, this, 10, 10).getTaskId();
+    }
+
+    public void attach(CommandModifier participant, CommandModifierGroupSettings rule, long deadline) {
+        if (participant != modifier) participants.add(participant);
+        cancelOnMove |= rule.isWarmupCancelOnMove();
+        cancelOnDamage |= rule.isWarmupCancelOnDamage();
+        participant.setWarmup(deadline);
+        participant.setTask(this);
     }
 
     @Override
     public void run() {
+        if (!running) return;
         // Cancel the task if the player is no longer online.
         Player player = this.player.get();
         if (!isCurrent(player)) {
@@ -60,12 +78,19 @@ public final class CommandWarmupTask implements Runnable {
         dispatch.run();
     }
 
-    public void cancel(boolean inform) {
-        running = false;
-        if (modifier.getTask() == this) {
-            modifier.setTask(null);
-            modifier.setWarmup(0);
+    private void detach(CommandModifier participant) {
+        if (participant.getTask() == this) {
+            participant.setTask(null);
+            participant.setWarmup(0);
         }
+    }
+
+    public void cancel(boolean inform) {
+        if (!running) return;
+        running = false;
+        detach(modifier);
+        for (CommandModifier participant : participants) detach(participant);
+        participants.clear();
         Bukkit.getScheduler().cancelTask(taskId);
 
         Player player = this.player.get();

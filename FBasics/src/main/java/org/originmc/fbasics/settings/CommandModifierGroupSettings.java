@@ -1,7 +1,8 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.settings;
 
 import lombok.Data;
+import lombok.ToString;
 import lombok.EqualsAndHashCode;
 import org.bukkit.configuration.ConfigurationSection;
 import org.originmc.fbasics.FBasics;
@@ -20,6 +21,7 @@ import static org.originmc.fbasics.util.SettingsUtils.readStrings;
 
 @Data
 @EqualsAndHashCode(exclude = "predecessors")
+@ToString(exclude = "predecessors")
 public class CommandModifierGroupSettings implements ISettings {
 
     private static final String ALIAS = "alias";

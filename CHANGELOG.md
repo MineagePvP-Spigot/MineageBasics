@@ -2,6 +2,14 @@
 
 MineageBasics 1.0.0 for Minecraft 1.8.8, built with Java 8.
 
+## December 15, 2026 fixes
+
+- Commands matching multiple warmup rules share one timer, honor the longest wait and cancel on movement or damage when requested by any active warmup rule. Repeating either command cannot start an overlapping warmup.
+- Blank language files and conflicting dotted and nested YAML keys now report a reload error while keeping the active settings. An explicit empty mapping in lang.yml still selects the built-in defaults.
+- Active cooldowns and protected loot durations round up to whole seconds. Inspecting command settings no longer recurses through group inheritance.
+- Fixed repeated searches on the same movement grid and replaced repeated list searches with a breadth-first traversal. Reduced allocation during movement checks and avoided unnecessary queue scans on completion and reload.
+- Fixed recognition of Officer and Recruit on Turkish servers in the Mineage and Factions 2.7 adapters.
+
 ## Configuration and messages
 
 - Added `plugins/MineageBasics/lang.yml` for version, reload, and Safe Promote messages. Feedback supports color codes and a configurable prefix with one separating space. Version output, player-not-found messages, and command usage use their own formatting.

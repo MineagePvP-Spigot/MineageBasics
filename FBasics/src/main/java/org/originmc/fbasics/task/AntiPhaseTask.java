@@ -1,4 +1,4 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.task;
 
 import lombok.Data;
@@ -169,12 +169,12 @@ public final class AntiPhaseTask implements Runnable {
         double moveMinZ = Math.min(previous.getZ(), current.getZ());
 
         // Block boundaries.
-        double blockMaxX = block.getLocation().getBlockX() + 1;
-        double blockMinX = block.getLocation().getBlockX();
-        double blockMaxY = block.getLocation().getBlockY() + 2;
-        double blockMinY = block.getLocation().getBlockY();
-        double blockMaxZ = block.getLocation().getBlockZ() + 1;
-        double blockMinZ = block.getLocation().getBlockZ();
+        double blockMaxX = block.getX() + 1;
+        double blockMinX = block.getX();
+        double blockMaxY = block.getY() + 2;
+        double blockMinY = block.getY();
+        double blockMaxZ = block.getZ() + 1;
+        double blockMinZ = block.getZ();
 
         // Determine whether the player is moving positively in each axis.
         boolean x = previous.getX() < current.getX();

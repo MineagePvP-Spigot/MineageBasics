@@ -1,4 +1,4 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics;
 
 import org.bukkit.configuration.ConfigurationSection;
@@ -123,7 +123,8 @@ final class PluginConfiguration {
             Node root = new Yaml().compose(new StringReader(yaml));
             Set<Node> visited = Collections.newSetFromMap(new IdentityHashMap<Node, Boolean>());
             Set<Node> active = Collections.newSetFromMap(new IdentityHashMap<Node, Boolean>());
-            if (root != null) validateNode(root, "", fileName, visited, active);
+            if (root == null) throw new InvalidConfigurationException(fileName + " is empty");
+            validateNode(root, "", fileName, visited, active);
         } catch (YAMLException failure) {
             throw new InvalidConfigurationException(failure);
         }
@@ -141,6 +142,7 @@ final class PluginConfiguration {
         active.add(node);
         if (node instanceof MappingNode) {
             Set<String> keys = new HashSet<>();
+            Set<String> impliedSections = new HashSet<>();
             for (NodeTuple entry : ((MappingNode) node).getValue()) {
                 Node keyNode = entry.getKeyNode();
                 if (!(keyNode instanceof ScalarNode)) {
@@ -156,6 +158,14 @@ final class PluginConfiguration {
                     throw new InvalidConfigurationException("Duplicate configuration key '" + key + "' at line "
                             + (keyNode.getStartMark().getLine() + 1));
                 }
+                // Bukkit treats dots as path separators. A nested section and a dotted sibling
+                // with the same prefix can overwrite each other depending on declaration order.
+                if (impliedSections.contains(key)) throw overlappingKey(key, keyNode, fileName);
+                for (int dot = key.indexOf('.'); dot >= 0; dot = key.indexOf('.', dot + 1)) {
+                    String parent = key.substring(0, dot);
+                    if (keys.contains(parent)) throw overlappingKey(key, keyNode, fileName);
+                    impliedSections.add(parent);
+                }
                 validateNode(entry.getValueNode(), path.isEmpty() ? key : path + "." + key, fileName, visited, active);
             }
         } else if (node instanceof SequenceNode) {
@@ -165,6 +175,11 @@ final class PluginConfiguration {
             }
         }
         active.remove(node);
+    }
+
+    private static InvalidConfigurationException overlappingKey(String key, Node node, String fileName) {
+        return new InvalidConfigurationException("Overlapping configuration key '" + key + "' in " + fileName
+                + " at line " + (node.getStartMark().getLine() + 1) + ". Use one section for this path.");
     }
 
     private static boolean migrateStockPromotionAlias(ConfigurationSection yaml, ConfigurationSection defaults) {

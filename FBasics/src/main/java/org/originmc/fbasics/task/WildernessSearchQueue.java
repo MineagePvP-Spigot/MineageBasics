@@ -1,4 +1,4 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.task;
 
 import org.bukkit.Bukkit;
@@ -100,13 +100,19 @@ public final class WildernessSearchQueue implements Listener, Runnable {
     }
 
     void remove(WildernessTask request) {
-        pending.remove(request);
+        if (request != current) pending.remove(request);
         stopIfIdle();
     }
 
     public void cancelAll() {
         if (current != null) current.cancel();
-        while (!pending.isEmpty()) pending.removeFirst().cancel();
+        // Cancel while the request is at the front. Removing it first would force a second
+        // unsuccessful linear scan over the whole queue for every request.
+        while (!pending.isEmpty()) {
+            WildernessTask request = pending.peekFirst();
+            if (request.isActive()) request.cancel();
+            else pending.removeFirst();
+        }
         stopIfIdle();
     }
 

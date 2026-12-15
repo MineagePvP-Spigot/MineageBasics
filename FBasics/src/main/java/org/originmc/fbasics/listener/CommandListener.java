@@ -1,4 +1,4 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.listener;
 
 import net.milkbowl.vault.economy.Economy;
@@ -123,7 +123,8 @@ public final class CommandListener implements Listener {
                 }
                 task.cancel(false);
             }
-            if (warmup == null && modifier.getWarmup() > 0 && !player.hasPermission(Perm.Commands.WARMUPS)) {
+            if (modifier.getWarmup() > 0 && (warmup == null || modifier.getWarmup() > warmup.settings.getWarmup())
+                    && !player.hasPermission(Perm.Commands.WARMUPS)) {
                 warmup = rule;
             }
             if ((modifier.getPrice() > 0 && !player.hasPermission(Perm.Commands.PRICES))
@@ -150,8 +151,13 @@ public final class CommandListener implements Listener {
 
         long duration = warmup.settings.getWarmup();
         CommandModifier modifier = modifierFor(player, warmup);
-        modifier.setWarmup(System.currentTimeMillis() + duration);
-        modifier.setTask(new CommandWarmupTask(plugin, player, warmup.settings, modifier, dispatch));
+        // A command can match a rule at each priority. Use one timer and a shared deadline
+        // so a shorter alias cannot finish before its target is ready.
+        long deadline = System.currentTimeMillis() + duration;
+        CommandWarmupTask task = new CommandWarmupTask(plugin, player, warmup.settings, modifier, dispatch);
+        for (AppliedRule rule : rules) {
+            if (rule.settings.getWarmup() > 0) task.attach(modifierFor(player, rule), rule.settings, deadline);
+        }
         MessageUtils.sendMessage(player, settings.getWarmupStartMessage()
                 .replace("{time}", DurationUtils.format(duration))
                 .replace("{command}", command));
@@ -215,6 +221,7 @@ public final class CommandListener implements Listener {
     }
 
     private CommandModifierSettings findModifier(String command, Set<CommandModifierSettings> modifiers) {
+        if (modifiers.isEmpty()) return null;
         String normalized = command.toLowerCase(Locale.ROOT);
         for (CommandModifierSettings modifier : modifiers) {
             if (modifier.getRegex().matcher(normalized).matches()) return modifier;
@@ -578,8 +585,8 @@ public final class CommandListener implements Listener {
 
             if (reason == CancelReason.DISCONNECT) {
                 task.cancel(false);
-            } else if (reason == CancelReason.DAMAGE ? task.getSettings().isWarmupCancelOnDamage()
-                    : task.getSettings().isWarmupCancelOnMove()) {
+            } else if (reason == CancelReason.DAMAGE ? task.isCancelOnDamage()
+                    : task.isCancelOnMove()) {
                 task.cancel(true);
             }
         }

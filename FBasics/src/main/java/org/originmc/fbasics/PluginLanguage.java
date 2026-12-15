@@ -58,7 +58,7 @@ public final class PluginLanguage {
     public void send(CommandSender sender, String key, String... replacements) {
         String message = ChatColor.translateAlternateColorCodes('&', text(key, replacements));
         if (message.isEmpty()) return;
-        if (!prefix.isEmpty()) {
+        if (!prefix.isEmpty() && !message.equals(prefix)) {
             // The editable template allowed reload.success to include its own prefix.
             if (message.startsWith(prefix) && message.length() > prefix.length()
                     && Character.isWhitespace(message.charAt(prefix.length()))) {

@@ -1,4 +1,4 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.listener;
 
 import org.bukkit.Bukkit;
@@ -146,7 +146,7 @@ public final class EnderpearlListener implements Listener {
         if (remaining == 0) return;
 
         denyPearlUse(event, settings.getCooldownMessage()
-                .replace("{time}", DurationUtils.format(((remaining + 999) / 1000) * 1000)));
+                .replace("{time}", DurationUtils.format(remaining)));
     }
 
     private boolean isPearlUse(PlayerInteractEvent event) {

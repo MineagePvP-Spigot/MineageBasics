@@ -1,12 +1,10 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.util;
 
 import org.apache.commons.lang.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static java.util.concurrent.TimeUnit.*;
 
 public final class DurationUtils {
 
@@ -17,26 +15,16 @@ public final class DurationUtils {
      * @return worded duration format.
      */
     public static String format(long millis) {
-        List<String> parts = new ArrayList<>();
-        long days = millis / DAYS.toMillis(1);
-        if (days > 0) {
-            millis -= DAYS.toMillis(days);
-            parts.add(days + (days != 1 ? " days" : " day"));
-        }
-
-        long hours = millis / HOURS.toMillis(1);
-        if (hours > 0) {
-            millis -= HOURS.toMillis(hours);
-            parts.add(hours + (hours != 1 ? " hours" : " hour"));
-        }
-
-        long minutes = millis / MINUTES.toMillis(1);
-        if (minutes > 0) {
-            millis -= MINUTES.toMillis(minutes);
-            parts.add(minutes + (minutes != 1 ? " minutes" : " minute"));
-        }
-
-        long seconds = millis / SECONDS.toMillis(1);
+        // Round active cooldowns up so a player is never told to wait 0 seconds.
+        long total = millis <= 0 ? 0 : 1 + (millis - 1) / 1000;
+        long days = total / 86400;
+        long hours = total / 3600 % 24;
+        long minutes = total / 60 % 60;
+        long seconds = total % 60;
+        List<String> parts = new ArrayList<>(4);
+        if (days > 0) parts.add(days + (days != 1 ? " days" : " day"));
+        if (hours > 0) parts.add(hours + (hours != 1 ? " hours" : " hour"));
+        if (minutes > 0) parts.add(minutes + (minutes != 1 ? " minutes" : " minute"));
         if (parts.isEmpty() || seconds != 0) {
             parts.add(seconds + (seconds != 1 ? " seconds" : " second"));
         }

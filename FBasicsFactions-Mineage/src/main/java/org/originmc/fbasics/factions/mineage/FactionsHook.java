@@ -1,4 +1,4 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.factions.mineage;
 
 import com.massivecraft.factions.Rel;
@@ -14,6 +14,7 @@ import org.originmc.fbasics.factions.api.IFactionsHook;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @SuppressWarnings("unused")
 public final class FactionsHook implements IFactionsHook {
@@ -63,7 +64,7 @@ public final class FactionsHook implements IFactionsHook {
             return null;
         }
 
-        str = str.toLowerCase();
+        str = str.toLowerCase(Locale.ROOT);
         switch (str) {
             case "admin":
                 return Rel.LEADER;
@@ -73,7 +74,7 @@ public final class FactionsHook implements IFactionsHook {
                 return Rel.MEMBER;
             default:
                 for (Rel rel : Rel.values()) {
-                    if (rel.name().toLowerCase().startsWith(str)) {
+                    if (rel.name().toLowerCase(Locale.ROOT).startsWith(str)) {
                         return rel;
                     }
                 }

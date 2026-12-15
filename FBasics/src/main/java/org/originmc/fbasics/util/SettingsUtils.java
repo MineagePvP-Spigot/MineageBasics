@@ -1,4 +1,4 @@
-/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-13. See LICENSE and NOTICE.md. */
+/* MineageBasics, a modified distribution of FBasics by Sudzzy. Release changes dated 2026-12-15. See LICENSE and NOTICE.md. */
 package org.originmc.fbasics.util;
 
 import org.bukkit.Bukkit;
@@ -71,7 +71,7 @@ public final class SettingsUtils {
     public static EventPriority getEventPriority(String str) {
         EventPriority priority;
         try {
-            priority = EventPriority.valueOf(str.toUpperCase());
+            priority = EventPriority.valueOf(str.toUpperCase(Locale.ROOT));
         } catch (Exception e) {
             priority = EventPriority.NORMAL;
         }
@@ -87,7 +87,7 @@ public final class SettingsUtils {
     public static List<Material> getMaterialList(List<String> settings) {
         List<Material> materials = new ArrayList<>();
         for (String setting : settings) {
-            setting = setting.toUpperCase();
+            setting = setting.toUpperCase(Locale.ROOT);
             try {
                 materials.add(Material.valueOf(setting));
             } catch (Exception e) {
