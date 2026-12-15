@@ -21,6 +21,7 @@ Factions utilities and gameplay protections based on FBasics.
   * Factions 2.7 (MassiveCore 2.7)
   * Factions 2.6 (MassiveCore 7.4)
   * FactionsUUID 1.6 by @drtshock
+  * Saber-Factions 1.0.0 by DebuffPvP uses the FactionsUUID 1.6 adapter in AUTO mode.
   * FactionsUUID 1.8 by @externo6
 * Advanced command editing
   * RegEx support

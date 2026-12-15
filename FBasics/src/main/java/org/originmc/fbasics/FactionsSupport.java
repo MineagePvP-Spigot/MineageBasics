@@ -4,6 +4,7 @@ package org.originmc.fbasics;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.plugin.PluginDescriptionFile;
 import org.originmc.fbasics.factions.api.FactionsHook;
 import org.originmc.fbasics.factions.api.FactionsMode;
 import org.originmc.fbasics.factions.api.FactionsVersion;
@@ -53,10 +54,9 @@ final class FactionsSupport implements IFactionsHook {
             return new FactionsSupport(logger, dependency, null);
         }
 
-        String installedVersion = dependency.getDescription().getVersion();
-        boolean mineage = dependency.getName().equalsIgnoreCase("MineageFactions")
-                || dependency.getDescription().getAuthors().contains("Mineage");
-        FactionsVersion selected = configured == FactionsVersion.AUTO ? detect(installedVersion, mineage) : configured;
+        PluginDescriptionFile description = dependency.getDescription();
+        String installedVersion = description.getVersion();
+        FactionsVersion selected = select(configured, description);
         if (selected == null) {
             logger.warning("Unsupported Factions version " + installedVersion + ". Faction territory checks will deny access.");
             return new FactionsSupport(logger, dependency, null);
@@ -72,9 +72,18 @@ final class FactionsSupport implements IFactionsHook {
         }
     }
 
-    static FactionsVersion detect(String installedVersion, boolean mineage) {
-        if (mineage) return FactionsVersion.MINEAGE;
-        Matcher version = VERSION.matcher(installedVersion.trim());
+    static FactionsVersion select(FactionsVersion configured, PluginDescriptionFile plugin) {
+        if (configured != FactionsVersion.AUTO) return configured;
+        if ("MineageFactions".equalsIgnoreCase(plugin.getName()) || plugin.getAuthors().contains("Mineage")) {
+            return FactionsVersion.MINEAGE;
+        }
+        // The DebuffPvP Saber-Factions build retains the FactionsUUID 1.6 API under a new version.
+        if ("1.0.0".equals(plugin.getVersion()) && "Factions".equals(plugin.getName())
+                && "com.massivecraft.factions.FactionsPlugin".equals(plugin.getMain())
+                && plugin.getAuthors().contains("DebuffPvP")) {
+            return FactionsVersion.V1_6;
+        }
+        Matcher version = VERSION.matcher(plugin.getVersion().trim());
         if (!version.matches()) return null;
         String major = version.group(1);
         String minor = version.group(2);

@@ -1,6 +1,9 @@
 package org.originmc.fbasics;
 
 import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.plugin.PluginDescriptionFile;
+import org.originmc.fbasics.factions.api.FactionsVersion;
+import java.io.StringReader;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.originmc.fbasics.entity.*;
 import org.originmc.fbasics.settings.*;
@@ -102,6 +105,40 @@ public final class BasicsRegression {
         }
         Files.delete(db); Files.delete(dir);
     }
+    private static PluginDescriptionFile factions(String name, String version, String main, String authors) throws Exception {
+        return new PluginDescriptionFile(new StringReader("name: " + name + "\nversion: '" + version
+                + "'\nmain: " + main + "\nauthors: [" + authors + "]\n"));
+    }
+
+    private static void adapters() throws Exception {
+        String main = "com.massivecraft.factions.FactionsPlugin";
+        String authors = "Driftay, DebuffPvP";
+        FactionsVersion auto = FactionsVersion.AUTO;
+        PluginDescriptionFile saber = factions("Factions", "1.0.0", main, authors);
+        check(FactionsSupport.select(auto, saber) == FactionsVersion.V1_6, "renumbered Saber-Factions");
+        check(FactionsSupport.select(auto, factions("Factions", "1.6.9.5-2.2.5-RC", main, authors))
+                == FactionsVersion.V1_6, "original Saber-Factions version");
+        check(FactionsSupport.select(auto, factions("MineageFactions", "1.0.0", main, authors))
+                == FactionsVersion.MINEAGE, "MineageFactions by name");
+        check(FactionsSupport.select(auto, factions("Factions", "1.0.0", main, "Mineage, DebuffPvP"))
+                == FactionsVersion.MINEAGE, "Mineage author takes precedence");
+        check(FactionsSupport.select(auto, factions("Factions", "1.0.0", main, "Driftay")) == null, "other fork");
+        check(FactionsSupport.select(auto, factions("Factions", "1.0.0", "other.Main", authors)) == null, "other main");
+        check(FactionsSupport.select(auto, factions("Other", "1.0.0", main, authors)) == null, "other plugin");
+        check(FactionsSupport.select(auto, factions("Factions", "1.0.1", main, authors)) == null, "unknown version");
+        check(FactionsSupport.select(auto, factions("Factions", "1.8.0", main, authors)) == FactionsVersion.V1_8, "UUID 1.8");
+        check(FactionsSupport.select(auto, factions("Factions", "2.6.0", main, authors)) == FactionsVersion.V2_6, "2.6");
+        for (String version : Arrays.asList("2.7", "2.8", "2.13.7")) {
+            check(FactionsSupport.select(auto, factions("Factions", version, main, authors))
+                    == FactionsVersion.V2_7, "MassiveCore " + version);
+        }
+        for (FactionsVersion configured : FactionsVersion.values()) {
+            if (configured != auto) {
+                check(FactionsSupport.select(configured, saber) == configured, "explicit " + configured);
+            }
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         long seed=args.length==0?211:Long.parseLong(args[0]);
         check(DurationUtils.format(1).equals("1 second"),"active cooldown displays 1 ms");
@@ -109,7 +146,7 @@ public final class BasicsRegression {
         check(DurationUtils.format(59999).equals("1 minute"),"rounded minute");
         check(DurationUtils.format(60000).equals("1 minute"),"whole minute");
         check(DurationUtils.format(0).equals("0 seconds"),"zero");
-        config();db();geometry(new Random(seed));
+        adapters();config();db();geometry(new Random(seed));
         System.out.println("Assertions="+assertions+" failures="+failures+" seed="+seed);
         if(failures>0)throw new AssertionError("MineageBasics regression failures "+failures);
     }
